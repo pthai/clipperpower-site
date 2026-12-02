@@ -1,2 +1,5 @@
 # clipperpower-site
-Website for Clipper Power Systems (clipperpower.com)
+
+The website for Clipper Power Systems, served at https://clipperpower.com by GitHub Pages.
+
+One static page: `index.html`.

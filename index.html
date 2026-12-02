@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipper Power Systems</title>
+<meta name="description" content="Clipper Power Systems sources liquid-filled power transformers to your specification for US data center and on-site power projects. Based in San Jose, California.">
+<meta property="og:title" content="Clipper Power Systems">
+<meta property="og:description" content="Power transformers sourced to your specification for US data center and on-site power projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clipperpower.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23143038'/%3E%3Ccircle cx='41' cy='32' r='13' fill='none' stroke='%23E0A21A' stroke-width='6'/%3E%3Cpath d='M27.500 20.742A13 13 0 1 0 27.500 43.258' fill='none' stroke='%23F6F7F5' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned page on transformer-tank grey; the one loud element is a
+   rating plate, the stamped nameplate bolted to every transformer, used as the hero. */
+:root {
+  color-scheme: light;
+  --paper: #E9ECEA;      /* tank grey, the standard light grey transformers are painted */
+  --plate: #F6F7F5;      /* stainless plate */
+  --ink: #143038;        /* deep slate */
+  --muted: #4C6068;
+  --line: #B4BEBA;
+  --signal: #B87A00;     /* hazard amber, used only for focus and one rule */
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --gutter: clamp(16px, 5vw, 56px);
+  --measure: 62ch;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+p { margin: 0; max-width: var(--measure); }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: 0.005em; }
+h3 { font-size: 1.5rem; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* Top bar */
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.name { display: inline-flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1; letter-spacing: 0.01em; text-decoration: none; }
+.mark { height: 28px; width: auto; flex: none; }
+.top-mail { font-size: 0.975rem; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(40px, 7vw, 88px); }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 800; }
+.hero-copy { display: grid; gap: 22px; }
+.lede { font-size: 1.2rem; line-height: 1.5; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 6px; }
+.button { display: inline-block; background: var(--ink); color: var(--plate); font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 3px; }
+.button:hover { background: #0C2229; }
+.mail-text { font-size: 0.975rem; color: var(--muted); }
+
+/* Rating plate */
+.plate { background: var(--plate); border: 1px solid var(--ink); border-radius: 6px; padding: 26px 26px 22px; position: relative; box-shadow: 0 1px 0 #fff inset, 0 10px 24px -18px rgba(20, 48, 56, 0.55); }
+.plate::before, .plate::after, .plate-rivets::before, .plate-rivets::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--line); border: 1px solid var(--muted); }
+.plate::before { top: 9px; left: 9px; }
+.plate::after { top: 9px; right: 9px; }
+.plate-rivets::before { bottom: 9px; left: 9px; }
+.plate-rivets::after { bottom: 9px; right: 9px; }
+.plate-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 0 6px 12px; border-bottom: 2px solid var(--ink); }
+.plate-title { font-family: var(--display); font-weight: 800; font-size: 1.45rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.plate-note { font-size: 0.82rem; color: var(--muted); }
+.plate dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.plate dl > div { padding: 11px 6px 9px; border-bottom: 1px solid var(--line); min-width: 0; }
+.plate dl > div:not(.wide) { border-right: 1px solid var(--line); padding-right: 12px; }
+.plate dl > div:not(.wide) + div:not(.wide) { border-right: 0; padding-left: 14px; }
+.plate dl > div.wide { grid-column: 1 / -1; border-right: 0; padding-inline: 6px; }
+.plate dl > div:last-child { border-bottom: 0; padding-bottom: 2px; }
+.plate dt { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.plate dd { overflow-wrap: anywhere; margin: 1px 0 0; font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.plate dd small { font-size: 1.05rem; font-weight: 600; }
+
+/* Sections */
+.section { padding-block: clamp(36px, 6vw, 68px); border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: 12px; margin-bottom: 28px; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 5vw, 72px); }
+.two > div { display: grid; gap: 12px; align-content: start; }
+.two a { font-weight: 500; }
+
+.band-ink { background: var(--ink); color: var(--plate); border-top: 0; }
+.fine { font-size: 0.93rem; color: var(--muted); margin-top: 16px; }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; }
+.contact address { font-style: normal; display: grid; gap: 4px; border-left: 3px solid var(--signal); padding-left: 18px; }
+.contact .who { font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; }
+.contact .mail { font-size: 1.15rem; font-weight: 500; }
+
+footer { padding-block: 22px 40px; font-size: 0.9rem; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .hero, .contact, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .plate { padding: 24px 18px 20px; }
+  .plate dd { font-size: 1.45rem; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="/"><svg class="mark" viewBox="0 0 66 44" aria-hidden="true"><circle cx="45" cy="22" r="15" fill="none" stroke="var(--signal)" stroke-width="6"/><path d="M29.5 9.01A15 15 0 1 0 29.5 34.99" fill="none" stroke="currentColor" stroke-width="6"/></svg><span>Clipper Power Systems</span></a>
+  <a class="top-mail" href="mailto:info@clipperpower.com">info@clipperpower.com</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <h1>Power transformers, sourced to your specification</h1>
+      <p class="lede">Clipper Power Systems is an independent sourcing firm in San Jose, California. We source liquid-filled power transformers for US data center and on-site power projects.</p>
+      <div class="actions">
+        <a class="button" href="mailto:info@clipperpower.com?subject=Transformer%20specification">Email a specification</a>
+        <span class="mail-text">info@clipperpower.com</span>
+      </div>
+    </div>
+
+    <div class="plate" role="group" aria-label="Scope">
+      <span class="plate-rivets" aria-hidden="true"></span>
+      <div class="plate-head">
+        <span class="plate-title">Scope</span>
+        <span class="plate-note">Ratings and voltages to your specification</span>
+      </div>
+      <dl>
+        <div class="wide"><dt>Units</dt><dd>Generator step-up, substation, pad-mounted</dd></div>
+        <div><dt>Type</dt><dd>Liquid-filled</dd></div>
+        <div><dt>Frequency</dt><dd>60 <small>Hz</small></dd></div>
+        <div class="wide"><dt>Standard</dt><dd>IEEE C57</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>For buyers</h2>
+        <p>Send your specification, or the short version: MVA, voltages, quantity, site and need-by date. We will tell you what we can source and when.</p>
+        <p><a href="mailto:info@clipperpower.com?subject=Transformer%20specification">info@clipperpower.com</a></p>
+      </div>
+      <div>
+        <h2>For manufacturers</h2>
+        <p>If you build liquid-filled units to IEEE C57 at 60 Hz and want enquiries from US buyers, write to us with your range and your current lead times.</p>
+        <p><a href="mailto:info@clipperpower.com?subject=Manufacturer%20introduction">info@clipperpower.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-ink">
+    <div class="wrap contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Clipper Power Systems is run by Peter Thai from San Jose, California. For enquiries, write to info@clipperpower.com.</p>
+      </div>
+      <address>
+        <span class="who">Peter Thai, Founder</span>
+        <a class="mail" href="mailto:peter@clipperpower.com">peter@clipperpower.com</a>
+        <span>San Jose, California</span>
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Clipper Power Systems. San Jose, California.</div>
+</footer>
+</body>
+</html>
