@@ -44,7 +44,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 p { margin: 0; max-width: var(--measure); }
 h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.02; text-wrap: balance; }
-h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: 0.005em; }
+h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); letter-spacing: 0.01em; }
 h3 { font-size: 1.5rem; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
@@ -55,9 +55,13 @@ h3 { font-size: 1.5rem; }
 .mark { height: 32px; width: auto; flex: none; }
 .top-mail { font-size: 0.975rem; }
 
-/* Hero */
+/* Hero: a substation photograph, desaturated and faint, behind the opening */
+.hero-band { position: relative; overflow: hidden; }
+.hero-band::before { content: ""; position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1509390673020-a5b2450e33f1?auto=format&fit=crop&w=2000&q=55&sat=-100") center 62% / cover no-repeat; opacity: 0.22; }
+.hero-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0%, rgba(233, 236, 234, 0.82) 42%, rgba(233, 236, 234, 0.35) 100%), linear-gradient(0deg, var(--paper) 0%, rgba(233, 236, 234, 0) 30%); }
+.hero-band > .hero { position: relative; z-index: 1; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(40px, 7vw, 88px); }
-.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 800; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; letter-spacing: 0.005em; }
 .hero-copy { display: grid; gap: 22px; }
 .lede { font-size: 1.2rem; line-height: 1.5; max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 6px; }
@@ -66,7 +70,7 @@ h3 { font-size: 1.5rem; }
 .mail-text { font-size: 0.975rem; color: var(--muted); }
 
 /* Rating plate */
-.plate { background: var(--plate); border: 1px solid var(--ink); border-radius: 6px; padding: 26px 26px 22px; position: relative; box-shadow: 0 1px 0 #fff inset, 0 10px 24px -18px rgba(20, 48, 56, 0.55); }
+.plate { background: var(--plate); border: 1px solid var(--ink); border-radius: 6px; padding: 26px 26px 22px; position: relative; box-shadow: 0 1px 0 #fff inset, 0 24px 48px -28px rgba(20, 48, 56, 0.45), 0 2px 6px -2px rgba(20, 48, 56, 0.12); }
 .plate::before, .plate::after, .plate-rivets::before, .plate-rivets::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--line); border: 1px solid var(--muted); }
 .plate::before { top: 9px; left: 9px; }
 .plate::after { top: 9px; right: 9px; }
@@ -90,10 +94,12 @@ h3 { font-size: 1.5rem; }
 .section-head { display: grid; gap: 12px; margin-bottom: 28px; }
 
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 5vw, 72px); }
-.two > div { display: grid; gap: 12px; align-content: start; }
-.two a { font-weight: 500; }
+.two > div { display: grid; gap: 12px; align-content: start; background: var(--plate); border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 3vw, 32px); }
+.two a { font-weight: 500; justify-self: start; }
 
-.band-ink { background: var(--ink); color: var(--plate); border-top: 0; }
+.band-ink { position: relative; overflow: hidden; background: var(--ink); color: var(--plate); border-top: 0; }
+.band-ink::before { content: ""; position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1509390673020-a5b2450e33f1?auto=format&fit=crop&w=2000&q=55&sat=-100") center 40% / cover no-repeat; opacity: 0.14; }
+.band-ink > .wrap { position: relative; z-index: 1; }
 .fine { font-size: 0.93rem; color: var(--muted); margin-top: 16px; }
 
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; }
@@ -119,7 +125,8 @@ footer { padding-block: 22px 40px; font-size: 0.9rem; color: var(--muted); }
 </header>
 
 <main>
-  <section class="wrap hero">
+  <section class="hero-band">
+  <div class="wrap hero">
     <div class="hero-copy">
       <h1>Power transformers, sourced to your specification</h1>
       <p class="lede">Clipper Power Systems is an independent sourcing firm in San Jose, California. We source liquid-filled power transformers for US data center and on-site power projects.</p>
@@ -142,6 +149,7 @@ footer { padding-block: 22px 40px; font-size: 0.9rem; color: var(--muted); }
         <div class="wide"><dt>Standard</dt><dd>IEEE C57</dd></div>
       </dl>
     </div>
+  </div>
   </section>
 
   <section class="section">
@@ -175,7 +183,7 @@ footer { padding-block: 22px 40px; font-size: 0.9rem; color: var(--muted); }
 </main>
 
 <footer>
-  <div class="wrap">&copy; 2026 Clipper Power Systems. San Jose, California.</div>
+  <div class="wrap">&copy; 2026 Clipper Power Systems. San Jose, California. Photograph: American Public Power Association, via Unsplash.</div>
 </footer>
 </body>
 </html>
